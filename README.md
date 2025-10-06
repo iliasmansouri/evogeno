@@ -1,112 +1,65 @@
-<div id="top"></div>
+# Agent-Based Simulation Visualizer
 
-<!-- TABLE OF CONTENTS -->
-<details>
-  <summary>Table of Contents</summary>
-  <ol>
-    <li>
-      <a href="#about-the-project">About The Project</a>
-      <ul>
-        <li><a href="#built-with">Built With</a></li>
-      </ul>
-    </li>
-    <li>
-      <a href="#getting-started">Getting Started</a>
-      <ul>
-        <li><a href="#prerequisites">Prerequisites</a></li>
-        <li><a href="#installation">Installation</a></li>
-      </ul>
-    </li>
-    <li><a href="#usage">Usage</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#contributing">Contributing</a></li>
-    <li><a href="#license">License</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
-  </ol>
-</details>
+This project demonstrates a simple agent-based simulation visualized in real-time using a Python backend and a React frontend.
 
-<!-- ABOUT THE PROJECT -->
+## About the Project
 
-## About The Project
-
-Based on the paper [Evolving Neural Networks through
-Augmenting Topologies](http://nn.cs.utexas.edu/downloads/papers/stanley.ec02.pdf), this project sets out to experiments some of the concepts mentioned in the paper.
-
-It's still very much a WiP.
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-### Built With
-
-- Python 3.9.7
-- PyGame
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-<!-- GETTING STARTED -->
+The backend is built with **FastAPI** and uses WebSockets to stream the simulation state to the frontend. The frontend is a **React** application built with **Vite** that visualizes the agents using SVG.
 
 ## Getting Started
 
+Follow these instructions to get the project up and running on your local machine.
+
 ### Prerequisites
 
-In your Python environment:
-
-```sh
-pip install -r requirements.txt
-```
+- **Python 3.7+**
+- **Node.js 14+** and **npm**
 
 ### Installation
 
-<!-- USAGE EXAMPLES -->
+1.  **Clone the repository:**
+
+    ```bash
+    git clone <repository-url>
+    cd <repository-directory>
+    ```
+
+2.  **Set up the backend:**
+
+    ```bash
+    cd backend
+    pip install -r requirements.txt
+    ```
+
+3.  **Set up the frontend:**
+
+    ```bash
+    cd frontend/simulation-visualizer
+    npm install
+    ```
 
 ## Usage
 
-For now, only 1 simulation is available where agents learn to migrate on the correct side of the world.
+1.  **Start the backend server:**
 
-```sh
-  python simulator.py
-```
+    Navigate to the `backend` directory and run the following command:
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+    ```bash
+    uvicorn main:app --reload
+    ```
 
-<!-- ROADMAP -->
+    The server will start on `http://localhost:8000`.
 
-## Roadmap
+2.  **Start the frontend development server:**
 
-- [x] First Refactoring
-  - [x] Separation of responsibility
-  - [x] Type hinting
-  - [x] Dedicated neuron folders
-- [x] First version of a Graph based brain construction
-- [x] Proper neural interaction with:
-  - [x] activations
-  - [x] propagations
-- [x] Add first "proper" neurons:
-  - [x] 4 cardinal movement neurons
-  - [x] Location xy-location sensory neuron
-- [ ] Test simple migration simulation with new graph based Brain
-- [ ] Find a way to abstract the simulation to ease the creation of different simulation runs
-- [ ] Find elegant solution to pass an agent's state to the Brain class
-- [ ] Add more complex neurons:
-  - [ ] Pheromone neurons
-  - [ ] Kill neurons
-  - [ ] Age neurons
-  - [ ] Clock neurons
-- [ ] Implement cost based actions dependent of calories
+    In a new terminal, navigate to the `frontend/simulation-visualizer` directory and run:
 
-<p align="right">(<a href="#top">back to top</a>)</p>
+    ```bash
+    npm run dev
+    ```
 
-<!-- CONTACT -->
+    The application will be available at `http://localhost:5173`.
 
-## Contact
+3.  **View the simulation:**
 
-[Ilias Mansouri](https://www.linkedin.com/in/ilias-mansouri/)
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
-<!-- ACKNOWLEDGMENTS -->
-
-## Acknowledgments
-
-<p align="right">(<a href="#top">back to top</a>)</p>
+    Open your web browser and navigate to `http://localhost:5173` to see the agents in action.
