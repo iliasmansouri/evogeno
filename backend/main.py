@@ -1,6 +1,8 @@
 import asyncio
 import json
 from random import random
+import itertools
+import math
 
 from fastapi import FastAPI, WebSocket
 
@@ -50,6 +52,16 @@ async def websocket_endpoint(websocket: WebSocket):
             # Update agent positions
             for agent in agents:
                 agent.update()
+
+            # Check for collisions between agents
+            for agent1, agent2 in itertools.combinations(agents, 2):
+                dx = agent1.x - agent2.x
+                dy = agent1.y - agent2.y
+                distance = math.sqrt(dx**2 + dy**2)
+                if distance < AGENT_RADIUS * 2:
+                    # Swap velocities for a simple elastic collision
+                    agent1.vx, agent2.vx = agent2.vx, agent1.vx
+                    agent1.vy, agent2.vy = agent2.vy, agent1.vy
 
             # Send agent data to frontend
             await websocket.send_text(
