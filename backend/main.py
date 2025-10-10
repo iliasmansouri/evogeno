@@ -5,6 +5,7 @@ import itertools
 import math
 
 from fastapi import FastAPI, WebSocket
+from fastapi.middleware.cors import CORSMiddleware
 
 # Simulation constants
 WIDTH, HEIGHT = 800, 600
@@ -41,6 +42,19 @@ agents = [Agent(i) for i in range(AGENT_COUNT)]
 
 # FastAPI app
 app = FastAPI()
+
+# CORS middleware
+origins = [
+    "http://localhost:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # WebSocket endpoint

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 const Simulation = () => {
   const [agents, setAgents] = useState([]);
   const [isConnected, setIsConnected] = useState(false);
+  const [error, setError] = useState(null);
   const ws = useRef(null);
 
   useEffect(() => {
@@ -11,6 +12,7 @@ const Simulation = () => {
     ws.current.onopen = () => {
       console.log("WebSocket connected");
       setIsConnected(true);
+      setError(null);
     };
 
     ws.current.onmessage = (event) => {
@@ -22,9 +24,10 @@ const Simulation = () => {
       setIsConnected(false);
     };
 
-    ws.current.onerror = (error) => {
-      console.error("WebSocket error:", error);
+    ws.current.onerror = (event) => {
+      console.error("WebSocket error:", event);
       setIsConnected(false);
+      setError("WebSocket connection failed. Please check the backend server and console for more details.");
     };
 
     return () => {
@@ -35,6 +38,7 @@ const Simulation = () => {
   return (
     <div>
       {!isConnected && <div>Connecting to simulation...</div>}
+      {error && <div style={{ color: "red" }}>{error}</div>}
       <svg width="800" height="600" style={{ border: "1px solid black" }}>
         {agents.map((agent) => (
           <circle key={agent.id} cx={agent.x} cy={agent.y} r="5" fill="blue" />
